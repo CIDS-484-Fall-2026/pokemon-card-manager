@@ -189,4 +189,4 @@ The next stage of development will focus on:
 
 ## Milestone 3 Video
 
-The Milestone 3 demonstration video will be linked here after recording and uploading.
+[Watch the Milestone 3 Demonstration](https://cdnapisec.kaltura.com/p/2370711/embedPlaykitJs/uiconf_id/54949472?iframeembed=true&entry_id=1_pw8mrjl2)
