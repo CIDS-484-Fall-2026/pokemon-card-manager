@@ -31,6 +31,23 @@
         <p>Number: <span th:text="${card.cardNumber}">Card Number</span></p>
         <p>Rarity: <span th:text="${card.rarity}">Rarity</span></p>
 
+        <div class="card-actions">
+
+            <a class="edit-card-button"
+               th:href="@{/collection/edit/{id}(id=${card.id})}">Edit Card</a>
+
+            <!-- Confirm before deleting a saved card -->
+            <form class="delete-card-form"
+                  th:action="@{/collection/delete/{id}(id=${card.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this card?');">
+
+                <button class="delete-card-button" type="submit">Delete Card</button>
+
+            </form>
+
+        </div>
+
     </div>
 </div>
 

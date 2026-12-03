@@ -104,3 +104,46 @@ button {
 a {
     color: #f5d76e;
 }
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.edit-card-button {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 4px;
+    background-color: #f5d76e;
+    color: #15191f;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.edit-card-button:hover {
+    background-color: #e6c65d;
+}
+
+.delete-card-form {
+    flex: 1;
+    min-width: 0;
+}
+
+.delete-card-button {
+    width: 100%;
+    padding: 9px 4px;
+    background-color: #b94a48;
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.delete-card-button:hover {
+    background-color: #a33d3b;
+}
