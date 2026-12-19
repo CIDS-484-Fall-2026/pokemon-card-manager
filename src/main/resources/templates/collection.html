@@ -13,13 +13,27 @@
 
 <a class="add-card-button" th:href="@{/collection/add}">+ Add Card</a>
 
+<!-- Search through saved cards in the collection -->
+<div class="search-container">
+    <input type="search"
+           id="collection-search"
+           placeholder="Search your collection..."
+           aria-label="Search your collection">
+</div>
+
 <div class="empty-message" th:if="${#lists.isEmpty(cards)}">
     <p>Your collection is currently empty.</p>
 </div>
 
+<div class="empty-message" id="no-search-results" style="display: none;">
+    <p>No matching cards found.</p>
+</div>
+
 <!-- Display saved cards passed from the Spring Boot controller -->
 <div class="collection">
-    <div class="card" th:each="card : ${cards}">
+    <div class="card"
+         th:each="card : ${cards}"
+         th:attr="data-search=${card.name + ' ' + card.setName + ' ' + card.cardNumber + ' ' + card.rarity}">
 
         <!-- Only display artwork when an image URL is available -->
         <img th:if="${card.imageUrl != null}"
@@ -30,6 +44,7 @@
         <p>Set: <span th:text="${card.setName}">Set Name</span></p>
         <p>Number: <span th:text="${card.cardNumber}">Card Number</span></p>
         <p>Rarity: <span th:text="${card.rarity}">Rarity</span></p>
+        <p>Quantity: <span th:text="${card.quantity}">1</span></p>
 
         <div class="card-actions">
 
@@ -50,6 +65,32 @@
 
     </div>
 </div>
+
+<script>
+    // Filter saved cards as the user types in the search bar.
+    const searchInput = document.getElementById("collection-search");
+    const cards = document.querySelectorAll(".collection .card");
+    const noResultsMessage = document.getElementById("no-search-results");
+
+    searchInput.addEventListener("input", function () {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        let matchingCards = 0;
+
+        cards.forEach(function (card) {
+            const cardInfo = card.dataset.search.toLowerCase();
+            const matches = cardInfo.includes(searchTerm);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                matchingCards++;
+            }
+        });
+
+        noResultsMessage.style.display =
+            matchingCards === 0 && cards.length > 0 ? "block" : "none";
+    });
+</script>
 
 </body>
 </html>

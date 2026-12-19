@@ -22,6 +22,9 @@ public class PokemonCard {
     @Column(length = 1000)
     private String imageUrl;
 
+    // Tracks how many copies of the card are owned.
+    private Integer quantity = 1;
+
     public PokemonCard() {
     }
 
@@ -82,5 +85,13 @@ public class PokemonCard {
     // Updates the URL of the card's artwork.
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
     }
 }

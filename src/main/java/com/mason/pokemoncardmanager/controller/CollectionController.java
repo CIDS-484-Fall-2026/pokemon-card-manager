@@ -67,6 +67,7 @@ public class CollectionController {
         card.setCardNumber(updatedCard.getCardNumber());
         card.setRarity(updatedCard.getRarity());
         card.setImageUrl(updatedCard.getImageUrl());
+        card.setQuantity(updatedCard.getQuantity());
 
         cardRepository.save(card);
         return "redirect:/collection";

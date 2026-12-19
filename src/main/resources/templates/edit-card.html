@@ -29,6 +29,10 @@
         <label for="rarity">Rarity</label>
         <input type="text" th:field="*{rarity}" required>
 
+        <label for="quantity">Quantity</label>
+        <input type="number" th:field="*{quantity}"
+               min="1" step="1" required>
+
         <label for="imageUrl">Image URL (optional)</label>
         <input type="url" th:field="*{imageUrl}">
 

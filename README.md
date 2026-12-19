@@ -4,18 +4,16 @@
 
 The Pokémon Card Collection Manager is a web-based application designed to help Pokémon card collectors organize and manage their collections digitally.
 
-The application uses Java Spring Boot and an Oracle database to store Pokémon card information. A web interface built with Thymeleaf allows users to view their collection, add new cards, edit saved cards, and delete cards directly through the website.
+The application uses Java Spring Boot and an Oracle database to store Pokémon card information. A web interface built with Thymeleaf allows users to view their collection, add new cards, edit saved cards, delete cards, and search through their collection.
 
-The application also includes REST API endpoints for managing saved cards and searching for real Pokémon cards through the external Pokémon TCG API.
+Users can also view Pokémon card artwork and track how many copies of each card they own.
 
-Future improvements may include better integration with external card data, additional collection-management features, and a more detailed binder-style layout.
+The application includes REST API endpoints for managing saved cards, along with an experimental integration for retrieving card information from an external Pokémon TCG API.
 
 ## Features
 
-### Completed Features (Milestones 1, 2, and 3)
+### Completed Features
 
-- Search for real Pokémon cards using the Pokémon TCG API through a REST endpoint
-- Retrieve card information in JSON format
 - Store Pokémon cards persistently in an Oracle relational database
 - Add, view, edit, and delete saved cards through REST endpoints
 - Display saved Pokémon cards through a web interface
@@ -23,19 +21,22 @@ Future improvements may include better integration with external card data, addi
 - Add new cards directly through the website
 - Edit existing card information through the website
 - Delete cards through the website with a confirmation message
+- Search and filter saved cards by Pokémon name, set, card number, or rarity
+- Track the quantity of each Pokémon card
+- Add and update card quantities through the website
 - Navigate between collection management pages
 - Use a shared CSS stylesheet for consistent webpage styling
+- Retrieve saved card information through REST endpoints in JSON format
 
-### Planned Features
+### Potential Future Improvements
 
-- Integrate Pokémon card searching directly into the frontend
-- Automatically retrieve card details and artwork from an external API
+- Integrate external Pokémon card searching directly into the frontend
+- Automatically retrieve card information and artwork from an external API
 - Improve the collection layout to resemble a Pokémon card binder
-- Add card quantity and condition tracking
-- Improve searching and organizing saved cards
+- Add more advanced sorting and filtering options
 - Further improve the website's appearance and usability
 
-Additional features may be added depending on project progress and available time.
+These are possible improvements beyond the current release.
 
 ## Technology Stack
 
@@ -46,13 +47,13 @@ Additional features may be added depending on project progress and available tim
 - **Oracle Database** - Relational database for stored Pokémon cards
 - **Thymeleaf** - Server-side HTML template engine
 - **HTML/CSS** - Webpage structure and styling
-- **JavaScript** - Browser confirmation for deleting saved cards
-- **REST/JSON** - Communication with external APIs and REST endpoints
-- **Pokémon TCG API** - External source for Pokémon trading card data
+- **JavaScript** - Collection searching and deletion confirmation
+- **REST/JSON** - Communication with APIs and retrieval of card information
+- **External Pokémon TCG API** - Experimental integration for retrieving Pokémon card data
 - **Gradle** - Build and dependency management
 - **Git/GitHub** - Version control and project repository
 
-## Current Progress
+## Project Development
 
 ### Milestone 1
 
@@ -63,9 +64,9 @@ Completed work included:
 - Created the Spring Boot project
 - Created the initial `PokemonCard` model
 - Created a REST controller with test endpoints
-- Created a service for communicating with the Pokémon TCG API
+- Created a service for communicating with the external Pokémon TCG API
 - Successfully returned JSON data through local REST endpoints
-- Successfully searched for real Pokémon cards using the external Pokémon TCG API
+- Successfully searched for real Pokémon cards using the external API during initial testing
 - Set up the GitHub repository and version control
 
 ### Milestone 2
@@ -84,7 +85,7 @@ Completed work included:
 - Verified that saved card information remains in the database after restarting the application
 - Confirmed that adding, editing, and deleting cards updates the stored collection
 
-By the end of Milestone 2, the backend allowed users to manage saved Pokémon cards through REST API requests. The next stage was to create a frontend so users could interact with the collection more easily.
+By the end of Milestone 2, the backend allowed users to manage saved Pokémon cards through REST API requests.
 
 ### Milestone 3
 
@@ -105,9 +106,29 @@ Completed work included:
 - Created a shared CSS stylesheet for the webpages
 - Improved webpage navigation and styling
 
-The frontend is now connected to the existing Spring Boot backend and Oracle database. Users can view their saved collection and add, edit, or delete cards directly through the website without needing to use PowerShell or SQL*Plus.
+The frontend was connected to the existing Spring Boot backend and Oracle database, allowing users to manage their collection without needing to use PowerShell or SQL*Plus.
 
-The application still supports the REST API functionality developed during the previous milestones.
+### Final Release
+
+For the final release, the main focus was improving the collection manager's usability and adding features for organizing saved cards.
+
+Completed work included:
+
+- Added a search bar to the collection webpage
+- Implemented JavaScript filtering to search saved cards by name, set, card number, or rarity
+- Added a message when no cards match the search
+- Added a quantity field to the `PokemonCard` model
+- Updated the Oracle database to store card quantities
+- Set the default quantity to 1 for existing cards
+- Updated the Add Card form to allow users to enter a quantity
+- Updated the Edit Card form to allow users to change a card's quantity
+- Displayed the saved quantity on each card in the collection
+- Tested adding and editing cards with different quantities
+- Expanded the saved collection to better demonstrate the website's layout and functionality
+
+The final application provides a working web interface for managing a personal Pokémon card collection. Users can add cards, view their artwork, search their saved collection, edit information and quantities, and delete cards.
+
+All saved card information is stored persistently in the Oracle database.
 
 ## Web Interface
 
@@ -121,13 +142,23 @@ The main collection webpage can be accessed at:
 
 | Route | Description |
 |---|---|
-| `/collection` | View saved Pokémon cards and their artwork |
+| `/collection` | View and search saved Pokémon cards |
 | `/collection/add` | Add a new Pokémon card |
 | `/collection/edit/{id}` | Edit an existing Pokémon card |
 
-The collection page includes buttons for adding and editing cards, along with a Delete Card button for each saved card.
+### Managing the Collection
 
-When a card is added, edited, or deleted through the website, the changes are saved to the Oracle database.
+From the main collection webpage, users can:
+
+1. View saved Pokémon cards and their artwork.
+2. Search for cards using the search bar.
+3. Click **Add Card** to enter a new card.
+4. Click **Edit Card** to update card information or quantity.
+5. Click **Delete Card** to remove a saved card after confirming the action.
+
+The search bar filters cards currently displayed on the webpage using JavaScript. It does not require an external API request.
+
+Adding, editing, and deleting cards updates the records stored in Oracle.
 
 ## REST API Endpoints
 
@@ -135,12 +166,12 @@ When a card is added, edited, or deleted through the website, the changes are sa
 |---|---|---|
 | GET | `/api/cards` | Retrieve all saved cards |
 | GET | `/api/cards/{id}` | Retrieve a saved card by ID |
-| GET | `/api/cards/search?name=pikachu` | Search the external Pokémon TCG API |
+| GET | `/api/cards/search?name=pikachu` | Request card information from the external Pokémon TCG API |
 | POST | `/api/cards` | Add a new card to the collection |
 | PUT | `/api/cards/{id}` | Update an existing saved card |
 | DELETE | `/api/cards/{id}` | Delete a saved card |
 
-POST and PUT requests accept Pokémon card information in JSON format.
+POST requests accept Pokémon card information in JSON format.
 
 Example:
 
@@ -149,11 +180,14 @@ Example:
   "name": "Pikachu",
   "setName": "Base Set",
   "cardNumber": "58/102",
-  "rarity": "Common"
+  "rarity": "Common",
+  "quantity": 2
 }
 ```
 
 The `PokemonCard` model also includes an optional `imageUrl` field for storing card artwork URLs.
+
+**External API limitation:** The external Pokémon card search endpoint worked during initial development but has recently returned server errors. It is not required for the website's collection-management features, which operate using the local Oracle database.
 
 ## Project Structure
 
@@ -165,19 +199,53 @@ The application uses the following structure:
 - **Service** - Handles communication with the external Pokémon TCG API
 - **Repository** - Provides database access using Spring Data JPA
 - **Templates** - Contains the Thymeleaf HTML webpages
-- **Static Resources** - Contains the shared CSS stylesheet
+- **Static Resources** - Contains the shared CSS stylesheet and client-side search functionality
 
 The frontend and backend are part of the same Spring Boot project.
 
-## Next Steps
+### Application Architecture
 
-The next stage of development will focus on:
+The main collection-management process follows this structure:
 
-1. Integrating external Pokémon card searching into the website
-2. Making it easier to retrieve and save card information and artwork automatically
-3. Improving the collection layout and overall appearance
-4. Adding additional collection-management features, such as quantity and condition tracking
-5. Further testing and polishing the application before the final submission
+1. The user interacts with a webpage in their browser.
+2. Spring Boot handles requests through `CollectionController`.
+3. Thymeleaf displays the card information retrieved by the controller.
+4. Spring Data JPA provides access to the Oracle database through `PokemonCardRepository`.
+5. Oracle stores the saved Pokémon card information, including quantities and image URLs.
+
+The separate REST controller provides JSON-based access to saved cards.
+
+## Running the Application
+
+The project requires Java 21 and a locally configured Oracle database.
+
+The Spring Boot application connects to the `FREEPDB1` Oracle service using the `pokemon_user` database account.
+
+The database password is supplied through the `POKEMON_DB_PASSWORD` environment variable rather than being stored directly in the source code.
+
+The database schema must be configured before running the application. Existing installations also require the `QUANTITY` column added for the final release, with a default value of 1.
+
+Once the database is configured, the application can be started through IntelliJ IDEA or Gradle.
+
+On Windows, the Gradle wrapper can be used with:
+
+```powershell
+.\gradlew.bat bootRun
+```
+
+After Spring Boot starts, open:
+
+`http://localhost:8080/collection`
+
+**Note:** The Oracle database and saved collection records are stored locally and are not included in the GitHub repository. A separate Oracle database setup is required to run the project on another computer.
+
+## Limitations and Future Improvements
+
+The application currently focuses on manually managing a personal collection.
+
+Users must enter card information and artwork URLs when adding cards. Although an external Pokémon TCG API integration was developed earlier, that service has not been reliable enough to use for automatic card entry in the final release.
+
+Potential future improvements include restoring reliable external card searching, automatically retrieving artwork, and adding more advanced organization options.
 
 ## Milestone 1 Video
 
@@ -190,3 +258,7 @@ The next stage of development will focus on:
 ## Milestone 3 Video
 
 [Watch the Milestone 3 Demonstration](https://cdnapisec.kaltura.com/p/2370711/embedPlaykitJs/uiconf_id/54949472?iframeembed=true&entry_id=1_pw8mrjl2)
+
+## Final Presentation
+
+The final project presentation will provide an overview of the completed application, a demonstration of its working features, and an explanation of the software architecture.

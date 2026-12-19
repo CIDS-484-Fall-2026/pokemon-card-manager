@@ -147,3 +147,21 @@ a {
 .delete-card-button:hover {
     background-color: #a33d3b;
 }
+
+.search-container {
+    max-width: 420px;
+    margin: 25px auto 0;
+}
+
+.search-container input {
+    width: 100%;
+    margin-bottom: 0;
+    background-color: #252c35;
+    color: white;
+    border: 1px solid #3c4652;
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: #f5d76e;
+}
