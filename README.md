@@ -261,4 +261,4 @@ Potential future improvements include restoring reliable external card searching
 
 ## Final Presentation
 
-The final project presentation will provide an overview of the completed application, a demonstration of its working features, and an explanation of the software architecture.
+[Watch the Final Capstone Presentation](https://cdnapisec.kaltura.com/p/2370711/embedPlaykitJs/uiconf_id/54949472?iframeembed=true&entry_id=1_rz8n8o3s)
